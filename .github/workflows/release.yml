@@ -67,7 +67,7 @@ jobs:
       - name: Create repository-scoped release App token
         if: steps.automation.outputs.auth-mode == 'app'
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -77,7 +77,7 @@ jobs:
       - name: Run Release Please
         if: steps.readiness.outputs.ready == 'true'
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: &release-token ${{ (steps.automation.outputs.auth-mode == 'app' && steps.app-token.outputs.token) || (steps.automation.outputs.auth-mode == 'pat' && secrets.RELEASE_PAT) || (steps.automation.outputs.auth-mode == 'github-token' && github.token) }}
           target-branch: main
@@ -122,7 +122,7 @@ jobs:
       - name: Create repository-scoped release App token
         if: steps.automation.outputs.auth-mode == 'app'
         id: app-token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
@@ -132,7 +132,7 @@ jobs:
       - name: Open or update release PR
         if: steps.readiness.outputs.ready == 'true'
         id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         with:
           token: *release-token
           target-branch: main
@@ -162,7 +162,7 @@ jobs:
 
       - name: Install uv
         if: steps.release.outputs.prs_created == 'true'
-        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
 
@@ -234,7 +234,7 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ needs.release-please.outputs.tag-name }}
-      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Verify the release version
         env:
           RELEASE_TAG: ${{ needs.release-please.outputs.tag-name }}
